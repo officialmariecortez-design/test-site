@@ -1,0 +1,59 @@
+{
+  "functions": {
+    "api/**/*.js": {
+      "maxDuration": 30
+    }
+  },
+  "cleanUrls": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload" },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    },
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/api/events", "destination": "/api/content?type=events" },
+    { "source": "/api/departments", "destination": "/api/content?type=departments" },
+    { "source": "/api/photos", "destination": "/api/content?type=photos" },
+    { "source": "/api/news", "destination": "/api/content?type=news" },
+    { "source": "/api/prophetic-words", "destination": "/api/content?type=prophetic-words" },
+    { "source": "/api/site-content", "destination": "/api/content?type=site-content" },
+    { "source": "/api/contact", "destination": "/api/forms?type=contact" },
+    { "source": "/api/subscribe", "destination": "/api/forms?type=subscribe" },
+    { "source": "/api/prayer-requests", "destination": "/api/forms?type=prayer-requests" },
+    { "source": "/api/health", "destination": "/api/system?type=health" },
+    { "source": "/api/config", "destination": "/api/system?type=config" },
+    { "source": "/api/auth-status", "destination": "/api/system?type=auth-status" },
+    { "source": "/admin", "destination": "/admin/index.html" },
+    { "source": "/admin/", "destination": "/admin/index.html" },
+    { "source": "/about", "destination": "/index.html" },
+    { "source": "/programs", "destination": "/index.html" },
+    { "source": "/partnership", "destination": "/index.html" },
+    { "source": "/college", "destination": "/index.html" },
+    { "source": "/contact", "destination": "/index.html" },
+    { "source": "/give", "destination": "/index.html" }
+  ]
+}
